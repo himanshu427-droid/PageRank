@@ -4,7 +4,7 @@ import re
 import sys
 
 DAMPING = 0.85
-SAMPLES = 5000
+SAMPLES = 11000
 
 
 def main():
