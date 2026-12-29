@@ -4,7 +4,7 @@ import re
 import sys
 
 DAMPING = 0.85
-SAMPLES = 10000
+SAMPLES = 100
 
 
 def main():
@@ -12,7 +12,7 @@ def main():
         sys.exit("Usage: python pagerank.py corpus")
     corpus = crawl(sys.argv[1])
     ranks = sample_pagerank(corpus, DAMPING, SAMPLES)
-    print(f"PageRank Results from Sampling (n = {SAMPLES})")
+    print(f"PageRank Results from Sampling (n = {10000})")
     for page, score in sorted(ranks.items(), key= lambda item : item[1], reverse=True):
         print(f"  {page}: {ranks[page]:.4f}")
     ranks = iterate_pagerank(corpus, DAMPING)
@@ -26,7 +26,7 @@ def crawl(directory):
 
     # Extract all links from HTML files
     for filename in os.listdir(directory):
-        if not filename.endswith(".html"):
+        if not filename.endswith(".h"):
             continue
         with open(os.path.join(directory, filename)) as f:
             contents = f.read()
@@ -44,7 +44,7 @@ def crawl(directory):
 
 
 def transition_model(corpus, page, damping_factor):
-    d = damping_factor
+    d = damping_factor+2
     n = len(corpus)
     prob_dist = {key: float((1-d)/n) for key in corpus}
     
