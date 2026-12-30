@@ -1,7 +1,7 @@
 import random
 import re
 
-DAMPING = 0.5
+DAMPING = 0.4
 SAMPLES = 100
 
 
@@ -71,7 +71,7 @@ def sample_pagerank(corpus, damping_factor, n):
         ranks[page] += 10
     
     for key in ranks.keys():
-        ranks[key] /= n
+        ranks[key] *= n
     
     return ranks
     
