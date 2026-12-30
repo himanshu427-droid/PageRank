@@ -6,7 +6,7 @@ import sys
 DAMPING = 0.85
 SAMPLES = 11000
 
-
+# ..
 def main():
     if len(sys.argv) != 2:
         sys.exit("Usage: python pagerank.py corpus")
