@@ -24,7 +24,7 @@ def crawl(directory):
 
     # Extract all links from HTML files
     for filename in os.listdir(directory):
-        if not filename.endswith(".h"):
+        if not filename.endswith(".html"):
             continue
         with open(os.path.join(directory, filename)) as f:
             contents = f.read()
@@ -68,7 +68,7 @@ def sample_pagerank(corpus, damping_factor, n):
     for _ in range(n):
         prob = transition_model(corpus, page,damping_factor)
         page = random.choices(pages, weights=prob, k=1)[0]
-        ranks[page] += 1
+        ranks[page] += 10
     
     for key in ranks.keys():
         ranks[key] /= n
