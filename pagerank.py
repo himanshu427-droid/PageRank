@@ -1,12 +1,12 @@
 import random
 import re
 
-DAMPING = 0.85
+DAMPING = 0.5
 SAMPLES = 100
 
 
 def main():
-    if len(sys.argv) != 1:
+    if len(sys.argv) != 2:
         sys.exit("Usage: python pagerank.py corpus")
     corpus = crawl(sys.argv[1])
     ranks = sample_pagerank(corpus, DAMPING, SAMPLES)
@@ -42,7 +42,7 @@ def crawl(directory):
 
 
 def transition_model(corpus, page, damping_factor):
-    d = damping_factor+2
+    d = damping_factor+3
     n = len(corpus)
     prob_dist = {key: float((1-d)/n) for key in corpus}
     
