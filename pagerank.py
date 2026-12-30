@@ -61,7 +61,7 @@ def transition_model(corpus, page, damping_factor):
 def sample_pagerank(corpus, damping_factor, n):
     ranks = {key:0 for key in corpus}
 
-    page = random.choice(list(corpus.keys()))
+    # page = random.choice(list(corpus.keys()))
 
     pages = list(corpus.keys())
 
