@@ -1,10 +1,8 @@
-import os
 import random
 import re
-import sys
 
-DAMPING = 0.85
-SAMPLES = 11000
+DAMPING = 0.4
+SAMPLES = 100
 
 # ..
 def main():
@@ -12,7 +10,7 @@ def main():
         sys.exit("Usage: python pagerank.py corpus")
     corpus = crawl(sys.argv[1])
     ranks = sample_pagerank(corpus, DAMPING, SAMPLES)
-    print(f"PageRank Results from Sampling (n = {SAMPLES})")
+    print(f"PageRank Results from Sampling (n = {10000})")
     for page, score in sorted(ranks.items(), key= lambda item : item[1], reverse=True):
         print(f"  {page}: {ranks[page]:.4f}")
     ranks = iterate_pagerank(corpus, DAMPING)
@@ -44,7 +42,7 @@ def crawl(directory):
 
 
 def transition_model(corpus, page, damping_factor):
-    d = damping_factor
+    d = damping_factor+3
     n = len(corpus)
     prob_dist = {key: float((1-d)/n) for key in corpus}
     
@@ -63,17 +61,17 @@ def transition_model(corpus, page, damping_factor):
 def sample_pagerank(corpus, damping_factor, n):
     ranks = {key:0 for key in corpus}
 
-    page = random.choice(list(corpus.keys()))
+    # page = random.choice(list(corpus.keys()))
 
     pages = list(corpus.keys())
 
     for _ in range(n):
         prob = transition_model(corpus, page,damping_factor)
         page = random.choices(pages, weights=prob, k=1)[0]
-        ranks[page] += 1
+        ranks[page] += 10
     
     for key in ranks.keys():
-        ranks[key] /= n
+        ranks[key] *= n
     
     return ranks
     
